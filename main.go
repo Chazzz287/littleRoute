@@ -16,14 +16,14 @@ func NewRouter() *Router {
 }
 
 func (r *Router) GET(path string, handler http.HandlerFunc) {
-	key := "GET: " + path
+	key := "GET:" + path
 	fmt.Println("REGISTER:" + key)
 	r.routes[key] = handler
 }
 
 func (r *Router) ServeHTTP(w http.ResponseWriter, req *http.Request) {
 	key := req.Method + ":" + req.URL.Path
-	fmt.Println("REQUEST:" + key)
+	fmt.Println("REQUEST:", key)
 	handler, exists := r.routes[key]
 	fmt.Println("EXISTS:", exists)
 	if !exists {
